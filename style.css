@@ -240,11 +240,11 @@ footer{font-size:.76rem}.test{padding-inline:14px}
 
 /* First visit */
 footer a:hover,.sources a:hover{text-decoration:underline}
-.coast{background:#dceefc;border-radius:24px;position:relative;isolation:isolate;overflow:hidden;padding:clamp(34px,5vw,72px) 5%}
-.coast img,.coast:before{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 54%}
-.coast:before{content:"";z-index:-1;background:linear-gradient(95deg,#e7f4fff7,#e8f5ffcd 29%,transparent 62%)}
+.coast{background:linear-gradient(135deg,#e4f2ff,#a6ccef);border-radius:24px;position:relative;isolation:isolate;overflow:hidden;padding:clamp(34px,5vw,72px) 5%;min-height:clamp(290px,30vw,374px);display:flex;align-items:center}
+.coast img,.coast:before{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:35% center}
+.coast:before{content:"";z-index:-1;background:linear-gradient(112deg,#eff7ffdb,#f4f9ff73 32%,transparent 55%)}
 .eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.79rem;font-weight:800;color:#225592}
-.coast h1{font-size:clamp(2.1rem,4.8vw,4.25rem);margin-top:10px}
+.coast h1{font-size:clamp(1.8rem,4.8vw,4rem);margin-top:10px}
 .modern-name{display:flex;align-items:center;gap:14px;font-size:1.95rem;font-weight:500;margin:4px 0 29px}
 .story{max-width:790px;margin:0 auto 42px}
 .story h2{margin:38px 0 12px;font-size:clamp(1.48rem,3vw,1.85rem)}
@@ -316,8 +316,10 @@ h2+.letters{margin:16px 0 26px}
 }
 @media(max-width:720px){
  .compare{grid-template-columns:1fr}.compare .phrase{margin:9px 0}
- .story p{font-size:1rem}.coast{padding:25px 6% 125px}.coast img{object-position:76% 65%}
- .coast:before{background:linear-gradient(#e6f4ffee 7%,#eaf6ffcf 38%,transparent 80%)}
+ .story p{font-size:1rem}.coast{--view:clamp(190px,47vw,265px);padding:26px 6% calc(var(--view) - 10px);background:linear-gradient(#e5f2ff,#a6ccef 56%);text-align:center;justify-content:center}
+ .coast img{top:auto;height:var(--view);object-position:76% bottom;mask-image:linear-gradient(transparent,#000 17%)}
+ .modern-name{justify-content:center}
+ .coast:before{display:none}
  .modern-name{font-size:1.5rem;margin-bottom:15px}.bible-mini{gap:12px;margin-bottom:16px}
  .sunmark{display:none}.lex-row{align-items:start;flex-direction:column}.tip{align-items:start;gap:10px}
  .read-tools{justify-content:center}.word-steps button{font-size:.84rem}

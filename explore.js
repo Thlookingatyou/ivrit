@@ -12,7 +12,7 @@ function firstVisit(){
 let welcomeOpen=firstVisit();
 function introduction(){
  main.innerHTML=`<article class="introduction">
- <section class="coast"><img src="assets/jaffa.jpg" alt="Illustration of Jaffa overlooking the Mediterranean and the Tel Aviv skyline">
+ <section class="coast"><img src="assets/tel-aviv.jpg" width="1800" height="600" fetchpriority="high" alt="An AI-generated view of the Tel Aviv skyline along the Mediterranean at golden hour">
  <div><span class="eyebrow">Welcome to Ivrit</span>
  <h1>Modern Hebrew</h1>
  <div class="modern-name">${h('עִבְרִית מוֹדֶרְנִית')}${sound('עִבְרִית מוֹדֶרְנִית')}</div>
