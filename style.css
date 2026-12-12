@@ -237,3 +237,91 @@ footer{font-size:.76rem}.test{padding-inline:14px}
 @media(min-width:901px) and (max-width:1240px){#account{gap:10px}.long{display:none}nav{gap:14px}.bar{gap:12px}.profile{padding-left:11px}}
 @media(max-width:560px){.long{display:none}#account{gap:8px}.profile{padding-left:0}.profile:before{display:none}.sync-pill{padding:7px 10px;font-size:.85rem}}
 @media(max-width:355px){.brand img{width:28px;height:28px}.brand{font-size:1.25rem;gap:5px}.sync-pill{padding:6px 8px}}
+
+/* First visit */
+footer a:hover,.sources a:hover{text-decoration:underline}
+.coast{background:#dceefc;border-radius:24px;position:relative;isolation:isolate;overflow:hidden;padding:clamp(34px,5vw,72px) 5%}
+.coast img,.coast:before{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 54%}
+.coast:before{content:"";z-index:-1;background:linear-gradient(95deg,#e7f4fff7,#e8f5ffcd 29%,transparent 62%)}
+.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.79rem;font-weight:800;color:#225592}
+.coast h1{font-size:clamp(2.1rem,4.8vw,4.25rem);margin-top:10px}
+.modern-name{display:flex;align-items:center;gap:14px;font-size:1.95rem;font-weight:500;margin:4px 0 29px}
+.story{max-width:790px;margin:0 auto 42px}
+.story h2{margin:38px 0 12px;font-size:clamp(1.48rem,3vw,1.85rem)}
+.story p{font-size:1.11rem;line-height:1.8;color:#354d6c}
+.story p bdi{font-size:1.23em;color:var(--ink)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+.compare .panel{padding:20px 24px}
+.compare strong,.word-note small{color:#436185}
+.compare .phrase{font-size:clamp(1.5rem,3vw,1.88rem);margin:20px 0 8px}
+.compare p{margin:4px 0 0;font-size:1rem}
+.compare em{color:#496693}
+.sources,.story-end,.read-tools,.word-steps,.lex-row,.tip,.bible-mini{display:flex;align-items:center;gap:18px}
+.sources,.story-end,.read-tools{flex-wrap:wrap;margin-top:25px}
+.sources{font-size:.9rem;gap:10px 24px;color:var(--blue);border-top:1px solid var(--line);padding-top:18px}
+
+/* Reading and dictionary */
+.bible-mini{margin-bottom:24px;padding:21px 28px}
+.bible-mini:hover{border-color:#aacbff}
+.sunmark{color:#ab5f00;border-radius:50%;padding:10px;background:#fff2d6}
+.bible-mini strong{font-size:1.16rem;margin-right:14px}
+.bible-mini p{margin:4px 0 0}
+.bible-mini>svg{margin-left:auto;color:var(--blue)}
+.reading{max-width:860px;margin:auto}
+.bible-head{margin:0 0 22px;gap:12px;flex-wrap:wrap}
+.bible-head p,.tip p{margin:5px 0 0}
+.verse{border-top:4px solid #e8b451}
+.verse .top{color:#284d84}
+.hebrew-line{margin:20px auto 24px;text-align:center;font:500 clamp(1.75rem,3.75vw,2.5rem)/1.85 Heebo,sans-serif}
+.verse-token{padding:0 .08em;border-radius:9px;line-height:1.6}
+.verse-token:hover{color:var(--blue);background:var(--soft)}
+.verse-token.selected{color:white;background:#1759d5}
+.verse blockquote{font:normal clamp(1.22rem,2.4vw,1.52rem)/1.55 Georgia,serif;text-align:center;margin:0 auto 24px;max-width:680px}
+.verse small{display:block;text-align:center;font-size:.84rem}
+.word-note{margin-top:16px;overflow-wrap:anywhere}
+.word-note .top{margin-bottom:12px}
+.word-note .sample{color:var(--blue);font-size:2.3rem}
+.word-note h2{margin-top:3px}
+.lex-row,.word-steps,.read-tools{justify-content:space-between;gap:10px}
+.lex-row{margin:16px 0;border-block:1px solid var(--line);padding:14px 0}
+.lex-row bdi{font-size:1.3rem;font-weight:550;color:var(--ink);margin-right:6px}
+.lex-row p{margin:4px 0}
+.lex-row button{flex:none}
+.tip>svg{color:var(--blue)}
+.word-steps button,.ink-label button{min-height:38px}
+.wordrow,.gloss,.entry>button:first-child{overflow-wrap:anywhere;min-width:0}
+
+/* Cursive */
+h2+.letters{margin:16px 0 26px}
+.write-link{text-align:center;margin:17px auto}
+.pen{stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.script-tile span{display:flex;align-items:center;justify-content:center;gap:8px}
+.script-tile span bdi{font-size:2.1rem;color:#647793;font-weight:450}
+.script-tile svg.pen{position:static;width:45%;max-width:76px;color:#165ad5}
+.writing .ink-label{margin-top:10px}
+.writing p{margin:8px 0 15px;min-height:3em}
+.writing .actions{margin-top:12px}
+.pad{display:block;width:100%;height:min(34dvh,280px);border:1px solid #cbdffa;border-radius:15px;background:#f7faff;color:#1454ce;touch-action:none;cursor:crosshair;margin-bottom:8px}
+.rules{stroke-width:1;stroke:#bfd4ed;stroke-dasharray:3 3}
+.ghost{stroke:#d6e5fb}
+.demo path{animation:pen-stroke 1.55s ease-in-out calc(var(--i) * 1.75s + .25s) both}
+.guide circle{stroke:#fff;stroke-width:.8;fill:#f38a17}
+.ink{stroke:#142946;stroke-width:3.5}
+@keyframes pen-stroke{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.demo path{animation:none}}
+@media(min-width:901px){nav{gap:clamp(12px,1.45vw,21px)}.bar{gap:12px}#account{gap:12px}}
+@media(min-width:901px) and (max-width:1080px){
+ .bar{height:auto;display:grid;grid-template-columns:1fr auto;gap:2px;padding-top:12px}
+ nav{grid-row:2;grid-column:1/-1;justify-content:space-between;height:54px}
+}
+@media(max-width:720px){
+ .compare{grid-template-columns:1fr}.compare .phrase{margin:9px 0}
+ .story p{font-size:1rem}.coast{padding:25px 6% 125px}.coast img{object-position:76% 65%}
+ .coast:before{background:linear-gradient(#e6f4ffee 7%,#eaf6ffcf 38%,transparent 80%)}
+ .modern-name{font-size:1.5rem;margin-bottom:15px}.bible-mini{gap:12px;margin-bottom:16px}
+ .sunmark{display:none}.lex-row{align-items:start;flex-direction:column}.tip{align-items:start;gap:10px}
+ .read-tools{justify-content:center}.word-steps button{font-size:.84rem}
+ .script-tile span{gap:2px}.script-tile span bdi{font-size:1.6rem}
+ footer{gap:10px;justify-content:center;flex-wrap:wrap}footer span{width:100%;text-align:center}
+}
+@media(max-width:400px){nav a{font-size:.665rem}.word-steps small{font-size:.75rem}.word-steps{gap:4px}.bible-mini small{display:block}.story-end{gap:12px}}
