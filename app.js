@@ -6,7 +6,7 @@ const h=(s,c='')=>`<bdi dir="rtl" lang="he" class="${c}">${esc(s)}</bdi>`;
 const icon=(id,size=20)=>`<svg width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${icons[id]}</svg>`;
 icons.cards='<rect x="7.5" y="6.5" width="14" height="15" rx="2.5"/><path d="m15 3-9.5-.5a2.4 2.4 0 0 0-2.6 2.2L2 16a2 2 0 0 0 2 2.3"/>';
 icons.abc='<path d="M5 3c2.5 6 11.5 12.5 14 18M5 20c-1-5 2-8 5-10M15 14c4-3 4-7 3-11" stroke-width="2.7"/>';
-const button=(action,content,cls='',label='')=>`<button class="${cls}" data-action="${esc(action)}" ${label?`aria-label="${esc(label)}" title="${esc(label)}"`:''}>${content}</button>`;
+const button=(action,content,cls='',label='')=>`<button type="button" class="${cls}" data-action="${esc(action)}" ${label?`aria-label="${esc(label)}" title="${esc(label)}"`:''}>${content}</button>`;
 const sound=text=>button('sound:'+text,icon('volume-2',21),'sound','Listen to '+text);
 const plain=s=>s.replace(/[\u0591-\u05c7]/g,'');
 const core=decks.flatMap(([title,ic,rows],deck)=>rows.split('\n').map(row=>{
@@ -17,13 +17,16 @@ const words=[...core,...reference.map(([he,senses,forms])=>({he,en:senses.map(a=
 words.forEach((w,id)=>{w.id=id; w.keys=[w.he,w.tr,w.alias,...w.en.split(/[,•()]/)].filter(Boolean).map(clean)});
 const exampleWords=core.filter(w=>w.ex);
 const dateKey=(date=new Date())=>Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000;
-let state={name:'',goal:10,saved:[],completed:[],known:[],stats:{},days:{},start:dateKey(),vowels:true};
-try {Object.assign(state,JSON.parse(localStorage.getItem('ivrit1')))} catch {}
+let state=StudyData.guest();
 let timer;
 function notify(text){
  const box=$('#toast');box.textContent=text;box.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>box.classList.remove('show'),3200);
 }
-function persist(){try{localStorage.setItem('ivrit1',JSON.stringify(state))}catch{notify('Storage unavailable. Progress will last for this visit only.')}}
+function persist(){if(Cloud.save())return;try{const value=JSON.stringify(state);
+ if(localStorage.getItem('ivrit1')!==value){
+  localStorage.setItem('ivrit1',value);
+  localStorage.setItem('ivrit.guest.version',String(Date.now()));
+ }}catch{notify('Storage unavailable. Progress will last for this visit only.')}}
 persist();
 function active(){state.days[dateKey()]??=[];persist();account()}
 function streak(){let d=dateKey(),n=0;if(!state.days[d])d--;while(state.days[d--])n++;return n}
@@ -32,7 +35,7 @@ const remaining=()=>Math.max(0,state.goal-reviewed().length);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const studyNav=[['home','house','Home'],['alphabet','abc','Alphabet'],['flashcards','cards','Flashcards'],['grammar','book-open','Grammar'],['dictionary','book-a','Dictionary']];
 function account(){
- $('#account').innerHTML=button('progress',`<svg width="22" height="25" viewBox="0 0 24 26" aria-hidden="true"><path fill="#ff832d" d="M12 1c1 4 7 6 6 12 2-1 2-3 2-4 6 10-1 16-8 16C5 25-1 18 5 9c0 2 1 3 2 3C6 7 12 6 12 1"/><path fill="#ffce55" d="M12 12c0 3-5 4-4 9 1 5 9 4 9-1 0-4-3-4-5-8"/></svg><span>${streak()}<span class="long"> day streak</span></span>`,'streak','Study progress')+button('settings',`<span class="avatar">${esc([...(state.name || 'א')][0].toUpperCase())}</span>${icon('chevron-down',16)}`,'profile','Study settings')
+ $('#account').innerHTML=Cloud.header()+button('progress',`<svg width="22" height="25" viewBox="0 0 24 26" aria-hidden="true"><path fill="#ff832d" d="M12 1c1 4 7 6 6 12 2-1 2-3 2-4 6 10-1 16-8 16C5 25-1 18 5 9c0 2 1 3 2 3C6 7 12 6 12 1"/><path fill="#ffce55" d="M12 12c0 3-5 4-4 9 1 5 9 4 9-1 0-4-3-4-5-8"/></svg><span>${streak()}<span class="long"> day streak</span></span>`,'streak','Study progress')+button('settings',`<span class="avatar">${esc([...(state.name || 'א')][0].toUpperCase())}</span>${icon('chevron-down',16)}`,'profile','Study settings')
 }
 function dialog(title,body,cls=''){
  modal.className=cls;
@@ -167,11 +170,11 @@ function rate(known){
  active();s.show=false;flash()
 }
 function progress(){
- dialog('Study progress',`<div class="numbers">${[[streak(),'Day streak'],[Object.keys(state.stats).length,'Words reviewed'],[state.known.length,'Letter forms learned'],[state.completed.length,'Lessons completed']].map(([n,label])=>`<div><strong>${n}</strong>${label}</div>`).join('')}</div><p>Today · ${reviewed().length} of ${state.goal} words</p><progress value="${reviewed().length}" max="${state.goal}"></progress><p>A review, a completed lesson, or letter practice counts toward your streak.</p><small>Progress is saved in this browser on this device.</small>`)
+ dialog('Study progress',`<div class="numbers">${[[streak(),'Day streak'],[Object.keys(state.stats).length,'Words reviewed'],[state.known.length,'Letter forms learned'],[state.completed.length,'Lessons completed']].map(([n,label])=>`<div><strong>${n}</strong>${label}</div>`).join('')}</div><p>Today · ${reviewed().length} of ${state.goal} words</p><progress value="${reviewed().length}" max="${state.goal}"></progress><p>A review, a completed lesson, or letter practice counts toward your streak.</p><small>${Cloud.detail()}</small>`)
 }
 function settings(){
  dialog('Study settings',`<form id="prefs"><label>First name<input name="student" maxlength="24" placeholder="Optional" value="${esc(state.name)}"></label><label>Daily word goal<select name="goal">${[5,10,15,20,30].map(n=>`<option ${state.goal===n?'selected':''}>${n}</option>`).join('')}</select></label>
- <label><input type="checkbox" name="points" ${state.vowels?'checked':''}> Show vowel marks on flashcard fronts</label><small>Hebrew audio uses your device’s speech voices. Study progress stays in this browser.</small><div class="actions"><button class="primary">Save settings</button></div></form>`);
+ <label><input type="checkbox" name="points" ${state.vowels?'checked':''}> Show vowel marks on flashcard fronts</label><small>Hebrew audio uses your device’s speech voices. </small><small>${Cloud.detail()}</small><div class="actions"><button class="primary">Save settings</button></div></form>`);
  $('#prefs').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.name=f.get('student').trim();state.goal=+f.get('goal');state.vowels=f.has('points');persist();modal.close();render(false)}
 }
 function credits(){
@@ -207,6 +210,7 @@ document.addEventListener('click',e=>{
  let b=e.target.closest('[data-action]');if(!b)return;
  let [act,arg,opt]=b.dataset.action.split(':'),id=+arg;
  switch(act){
+ case 'cloud':case 'google':case 'logout':case 'importGuest':case 'retrySync':case 'reconnect':Cloud.action(act);break;
  case 'close':modal.close();break;
  case 'credits':credits();break;
  case 'progress':progress();break;
@@ -252,3 +256,5 @@ window.addEventListener('pageshow',()=>{if(!modal.open)render(false)});
 let today=dateKey();setInterval(()=>{if(today!==dateKey()&&!modal.open){today=dateKey();render(false)}},30000);
 render();
 
+
+Cloud.boot();

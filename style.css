@@ -225,3 +225,15 @@ footer{font-size:.76rem}.test{padding-inline:14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+.sync-pill{font-size:.91rem;color:#124fc1;border-radius:20px;background:#edf4ff;padding:8px 14px;font-weight:680;white-space:nowrap}
+.sync-pill:hover{background:#dae9ff}
+.sync-pill.warning{color:#8b370b;background:#ffefdc}
+.cloud .import{margin:18px 0;background:var(--soft);padding:17px;border-radius:14px}
+.cloud p{margin:14px 0;line-height:1.55}
+.cloud .secondary{justify-content:center}
+.cloud .actions{margin:20px 0 12px}
+#syncStatus{font-size:.9rem;color:#345179;min-height:1.35em;margin:12px 0 0}
+#prefs small{display:block}
+@media(min-width:901px) and (max-width:1240px){#account{gap:10px}.long{display:none}nav{gap:14px}.bar{gap:12px}.profile{padding-left:11px}}
+@media(max-width:560px){.long{display:none}#account{gap:8px}.profile{padding-left:0}.profile:before{display:none}.sync-pill{padding:7px 10px;font-size:.85rem}}
+@media(max-width:355px){.brand img{display:none}.brand{font-size:1.37rem}.sync-pill{padding:6px 8px}}
