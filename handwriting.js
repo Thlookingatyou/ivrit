@@ -1,34 +1,35 @@
 'use strict';
-// One common Israeli hand. The body sits between y=42 and the baseline at y=103.
-// Each path is one uninterrupted movement in writing order.
+// Slanted handwriting from the reference table. Each path is one suggested pen
+// movement. The grid, replay and tracing outline all use these same coordinates.
+// The body sits between y=42 and y=103. Longer strokes can cross either guide.
 const strokes={
- א:['Draw a straight line down on the right. Lift your pen and make a curve like a C on the left.','M81 41 L80 103','M60 42 C16 51 23 96 61 103'],
- ב:['Start at the upper left. Round to the right, sweep down and left, then turn back right along the line.','M37 43 C99 34 94 84 30 103 Q56 100 92 103'],
- ג:['Curve from left to right across the top. Come down, then flick right. Add the short foot on the left.','M39 45 Q65 33 65 57 Q62 91 84 103','M36 103 Q42 85 68 82'],
- ד:['Begin low on the left and curve up to the right. Loop back across the top, then swing down to the right.','M33 103 C65 92 103 41 68 41 C34 41 52 87 88 103'],
- ה:['Draw the roof from left to right and bend down. Lift and add a short leg on the left, leaving a gap.','M34 44 Q89 31 86 64 L85 103','M36 72 L35 103'],
- ו:['Pull one line down from the top to the baseline. Keep it much taller than Yod.','M61 42 L59 103'],
- ז:['Sweep right across the top, angle back to the left, then round down and right.','M36 44 Q63 41 79 43 C61 59 35 86 78 103'],
- ח:['Start at the lower left, climb up, round over the top and come down on the right.','M33 103 L34 44 Q87 33 87 64 L86 103'],
- ט:['Begin near the upper left. Sweep down and around the bowl, then curl inward from the upper right.','M35 42 C21 123 91 117 90 71 Q89 27 62 53'],
- י:['Make a short downward mark near the top. Stop well above the baseline.','M61 42 L59 65'],
- כ:['Start at the upper left and sweep clockwise in a single broad curve back to the lower left.','M35 43 C101 30 105 109 34 102'],
- ל:['Start at the upper left of the body. Rise above the line, loop back down and curve left at the bottom.','M27 43 C84 53 108 6 84 7 C63 7 80 100 37 103'],
- מ:['Make a small hook on the left. Bring the pen up into a high arch, then down to the baseline.','M34 44 C46 75 24 116 30 88 C49 22 91 30 87 69 L86 103'],
- נ:['Start near the upper right. Pull down and bend into a short foot toward the left.','M62 42 C85 97 64 104 34 102'],
- ס:['Start at the upper left, sweep right and around. Close the oval at your starting point.','M39 48 C86 17 111 100 61 103 C25 105 23 61 39 48'],
- ע:['Draw down on the left, then up and around the right arm. Sweep back left along the baseline.','M33 43 L48 101 C99 51 73 23 68 57 Q66 95 24 104'],
- פ:['Draw a small loop at the upper left. Round out to the right and return left along the baseline.','M56 46 C66 78 18 76 39 51 C69 20 121 91 34 103'],
- צ:['Start at the top left. Draw a small upper curve and a larger lower curve, like a flowing 3.','M38 43 C78 33 90 56 54 69 C102 63 104 102 33 103'],
- ק:['Draw the roof to the right and curl its end left. Lift and pull a separate left leg below the baseline.','M32 44 C95 26 99 74 64 95','M39 71 L36 138'],
- ר:['Go from left to right across the top. Round the corner and draw down to the line.','M34 44 Q87 31 85 65 L84 103'],
- ש:['Start on the left at mid-height. Loop up to the right, then sweep down and round the bowl to the right.','M29 73 C93 73 67 18 44 52 C10 104 90 132 89 42'],
- ת:['Begin at the left foot. Rise in a narrow curve, turn across the roof and come down at the right.','M19 99 Q45 114 42 44 Q90 31 89 64 L88 103'],
- ך:['Draw down past the baseline on the right. Come back up and sweep left across the top.','M81 42 L80 139 Q84 87 70 61 Q60 40 28 44'],
- ם:['Start on the right and sweep left along the baseline. Loop up and over, then extend down on the right.','M85 102 Q59 105 34 102 C18 40 85 18 86 71 L85 118'],
- ן:['Make a single long downward stroke. Continue well below the baseline.','M61 42 L57 139'],
- ף:['Loop out to the left near the top. Return to the right, then pull the stem below the line.','M77 43 C80 112 22 96 38 62 Q48 41 77 43 L78 139'],
- ץ:['Draw down to a small loop on the left. Swing through it and curve right, below the baseline.','M40 43 C43 121 8 71 43 76 Q91 81 81 138']
+ א:['Pull the long stroke down and left. Lift. On its right, draw a small C that opens to the right.','M57 42 Q40 81 34 103','M86 59 C54 69 50 91 73 97'],
+ ב:['Curve across the top and around to the left. Make a small inward notch, then finish diagonally down to the left.','M34 49 C84 27 109 63 81 80 Q59 95 50 77 Q46 73 26 103'],
+ ג:['Start high and flick right into a tiny loop. Sweep back to the left, round the bend and finish down to the right.','M56 42 Q62 63 81 59 C84 55 68 55 59 60 C32 72 34 92 51 103'],
+ ד:['Sweep right in a shallow arch. Curve back to the left, double back along the middle and finish with a downward hook.','M41 48 C81 30 105 59 51 75 L36 76 Q77 69 56 103'],
+ ה:['Draw a broad arch that curves back toward the lower left. Lift. Add a short curved leg to its left, leaving a gap above it.','M33 51 C86 24 122 60 66 103','M45 76 Q44 90 28 103'],
+ ו:['Pull a single slanted line down to the left. Stop on the lower guide.','M71 42 Q62 72 49 103'],
+ ז:['Slant down to the left. Turn sharply back to the right, then sweep around in a long curve to the lower left.','M77 42 L53 70 C96 49 98 91 42 103'],
+ ח:['Draw a line down and left. Lift. Cross the line near its top with a curved roof and sweep down to the left on the far side.','M62 42 Q48 73 30 102','M38 66 C96 38 109 59 70 103'],
+ ט:['Start at the upper right. Sweep left and down in a broad arc, round the bottom and curl upward inside.','M88 42 C50 38 31 72 33 92 C35 110 58 107 65 82'],
+ י:['Make a short downstroke leaning left. Stop high above the lower guide.','M65 42 Q62 55 56 68'],
+ כ:['Start on the left. Round the top and the right side, then sweep back to the left with a slight upturn.','M49 43 C119 34 99 122 29 97'],
+ ל:['Begin above the top guide on the right. Arch left into a long descending stem. Curl into a small loop at its foot.','M91 14 C51 -10 42 51 35 90 C31 112 17 102 30 92 L36 88'],
+ מ:['Go up to a short peak, dip back to the baseline and climb to a taller peak on the right.','M33 103 Q44 82 51 61 Q52 96 60 103 Q71 75 86 42'],
+ נ:['Start high on the right. Sweep down and left in one long curve and flatten the foot along the lower guide.','M83 42 C76 78 68 108 36 103'],
+ ס:['Start near the top. Draw a small, closed oval leaning to the right.','M52 50 C93 19 91 93 56 102 C22 109 29 63 52 50'],
+ ע:['Start at the top and tilt right as you descend. Loop around the bottom to the left, cross the stem and finish to the right.','M57 42 C94 127 29 109 45 79 Q55 61 84 58'],
+ פ:['Start at the upper left. Curve around the outside, then spiral inward and finish with a small downward hook.','M42 51 C73 24 102 58 78 86 C55 112 25 108 34 83 C42 61 73 66 51 86'],
+ צ:['Draw two rounded lobes like a 3. Bring the upper curve in at the middle and make the lower curve a little wider.','M45 47 C95 28 94 69 53 72 C97 66 79 114 31 100'],
+ ק:['Draw a small rounded cap that turns down and left. Lift. Start inside the cap and draw a separate slanting leg below the line.','M52 46 C98 26 99 82 74 96','M56 72 Q46 102 29 137'],
+ ר:['Draw a short arch to the right. Round the corner and curve down to the left, leaving the bottom open.','M41 47 C81 27 90 74 57 103'],
+ ש:['Start low on the left and sweep up to the right. Loop back over the top, cross the first line and curl up on the right like a lowercase e.','M34 91 C116 56 89 19 52 59 C21 96 63 123 77 84'],
+ ת:['Begin at the left end of the foot. Sweep right and rise into a narrow peak, then bend down into a short right arm.','M30 103 C65 103 68 91 73 49 C75 32 94 49 90 74'],
+ ך:['Start with a small hook across the top. Round the corner and slant down to the left, well below the lower guide.','M53 43 C103 36 64 92 37 137'],
+ ם:['Slant up from the lower left. Form a round loop on the right and return to the stem above the foot.','M31 103 L47 58 C82 15 113 69 83 84 Q63 94 47 58'],
+ ן:['Pull a long line down to the left. Continue past the lower guide, farther than for Vav.','M77 42 Q62 94 42 137'],
+ ף:['Start low on the left. Curve up to the right and loop back across the top. Pull the stem below the guide and curl the tip into a small loop.','M25 98 C34 69 99 76 95 50 C92 35 64 40 55 70 Q49 90 44 124 C40 148 23 134 44 123'],
+ ץ:['Start at the upper left and curve down into the crossing. Loop around the upper right, descend through the crossing and curl the tip below the guide.','M27 44 C23 86 95 72 88 48 C82 31 53 45 47 71 Q41 96 36 124 C32 148 15 135 36 123']
 };
 function scriptName(shape){
  const a=alphabet.find(a=>a[0]===shape||a[6]===shape);
@@ -38,7 +39,7 @@ function penPaths(shape){
  return strokes[shape].slice(1).map((d,i)=>`<path d="${d}" pathLength="1" style="--i:${i}"/>`).join('');
 }
 function cursiveGrid(){
- return '<p>Write from right to left. Keep letters separate, even in cursive. Pick a letter to watch the pen and trace its path.</p>'+
+ return '<p>Write from right to left and keep the letters separate. Choose a blue cursive letter to see one way to write it, then trace it yourself.</p>'+
  [alphabet,finals].map((group,i)=>`<h2>${i?'Final forms':'Print and cursive'}</h2><div dir="rtl" class="letters">`+
  group.map(a=>{
   const s=a[i?6:0];
@@ -52,9 +53,12 @@ function writing(shape){
  <svg class="pad pen" viewBox="0 0 220 150" aria-label="Practice writing ${scriptName(shape)}">
  <path class="rules" d="M0 42 H220 M0 103 H220"/>
  <g class="guide" transform="translate(50 0)"><g class="ghost">${penPaths(shape)}</g><g class="demo">${penPaths(shape)}</g>
- ${paths.map(d=>`<circle cx="${d.split(' ')[0].slice(1)}" cy="${d.split(' ')[1]}" r="3"/>`).join('')}</g>
+ ${paths.map((d,i)=>{
+  const [x,y]=d.slice(1).split(' ');
+  return `<g transform="translate(${x} ${y})"><circle r="${paths.length===1?3.5:6}"/>${paths.length>1?`<text y="2.7" text-anchor="middle">${i+1}</text>`:''}</g>`;
+ }).join('')}</g>
  <g class="ink"></g></svg>
- <small>Trace from the orange dot. Lift between strokes.</small>
+ <small>${paths.length===1?'Start at the orange dot and trace in one stroke.':'Start at 1. Lift your pen, then start again at 2.'}</small>
  <div class="top ink-label">${button('guide','Hide guide','link')}${button('erase','Clear ink','link')}</div>
  <div class="actions">${button('write:'+list[(n+list.length-1)%list.length],'Previous','secondary')}${button('write:'+list[(n+1)%list.length],'Next letter','primary')}</div>`,'writing');
  const pad=$('.pad'),ink=$('.ink');

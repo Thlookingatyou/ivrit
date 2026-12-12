@@ -294,7 +294,7 @@ footer a:hover,.sources a:hover{text-decoration:underline}
 /* Cursive */
 h2+.letters{margin:16px 0 26px}
 .write-link{text-align:center;margin:17px auto}
-.pen{stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.pen{stroke:currentColor;stroke-width:10.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .script-tile span{display:flex;align-items:center;justify-content:center;gap:8px}
 .script-tile span bdi{font-size:2.1rem;color:#647793;font-weight:450}
 .script-tile svg.pen{position:static;width:45%;max-width:76px;color:#165ad5}
@@ -305,7 +305,8 @@ h2+.letters{margin:16px 0 26px}
 .rules{stroke-width:1;stroke:#bfd4ed;stroke-dasharray:3 3}
 .ghost{stroke:#d6e5fb}
 .demo path{animation:pen-stroke 1.55s ease-in-out calc(var(--i) * 1.75s + .25s) both}
-.guide circle{stroke:#fff;stroke-width:.8;fill:#f38a17}
+.guide circle{stroke:#fff;stroke-width:.8;fill:#ffab39}
+.guide text{font:800 8px DM,sans-serif;stroke:none;fill:#102852}
 .ink{stroke:#142946;stroke-width:3.5}
 @keyframes pen-stroke{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.demo path{animation:none}}
