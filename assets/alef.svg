@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>Alef</title>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#307DFF"/>
+      <stop offset="1" stop-color="#0739BA"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#blue)"/>
+  <!-- Adapted from the Heebo alef by the Heebo Project Authors, SIL OFL 1.1. -->
+  <path fill="#FFCF56" d="M39 12h13L39.5 37.5 32 28z"/>
+  <path fill="white" d="M13.5 52V39.5q0-6.3 2.1-9.8t7-5.2l4.1 5.9q-1.9 1.5-1.9 3.8V52z"/>
+  <path fill="white" d="M12 12h13l26.5 40h-13z"/>
+</svg>
