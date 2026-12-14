@@ -1,0 +1,91 @@
+Ivrit • Vocabulary sources and reuse
+
+The learning sequence and example selection in vocabulary-data.js combine original teaching material with adaptations of the resources below. This vocabulary data file is released under CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/
+The application code is separate. Original data remain available under their respective licenses.
+
+Dictionary glosses and sense selections adapt the existing Hebrew-English Wiktionary extract by English Wiktionary contributors, via Kaikki, Wiktextract and Vuizur. Source blob 7ae92e7d82879b9756147422ba997426e00ecc49. Definitions have been shortened, reordered, filtered and supplemented for learners.
+https://en.wiktionary.org/wiki/Wiktionary:Main_Page
+https://kaikki.org/dictionary/Hebrew/
+https://github.com/Vuizur/Wiktionary-Dictionaries
+Original extract CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+
+Inflected spellings and analyses adapted from UniMorph Hebrew, from Wiktionary, annotated by Omer Goldman. Filtered against Ivrit's dictionary and converted to a form index. Some corrections and additions by Ivrit.
+https://github.com/unimorph/heb
+heb blob 9a38c5adc8a5ecf2c28435afb9395b30c554f436
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+
+Hebrew example excerpts and supplemental word forms from Universal Dependencies Hebrew IAHLT, by the Israel Association of Human Language Technologies and the treebank contributors, drawn from Hebrew Wikipedia contributors and Knesset proceedings. Excerpts are selected and linked to cards by lemma. The sentence ID under each excerpt identifies the source in the train, dev or test files. The original treebanks retain speaker and page information.
+https://github.com/UniversalDependencies/UD_Hebrew-IAHLTKnesset
+https://github.com/UniversalDependencies/UD_Hebrew-IAHLTWiki
+https://he.wikipedia.org/
+https://main.knesset.gov.il/
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+Order and selection use the Hebrew frequency estimates in Robyn Speer's wordfreq (large_he.msgpack.gz, blob 4b94b22aade9f2a252458ea028b8709b28dc73d9) adjusted for meaning, part of speech, educational usefulness and spelling. Card positions are not raw frequency ranks.
+https://github.com/rspeer/wordfreq
+CC BY-SA 4.0 data. SUBTLEX lists are freely available data. The upstream attribution notice follows.
+
+wordfreq
+Copyright 2022 Robyn Speer
+
+# Attribution notes
+
+Robyn Speer must be credited as Robyn Speer, which is her maiden name, used on academic work.
+Crediting her as Elia Robyn Lake (her married name) will make the credit less effective, as it will
+not line up with other work.
+
+Crediting Robyn Speer by a different name than one of the above is a serious violation of the license,
+in which case you do not have permission to use, copy, or redistribute wordfreq.
+
+If you use wordfreq in academic work, you must cite it. See "Citing wordfreq" in README.md.
+
+# Included licenses
+
+`wordfreq` is freely redistributable under the Apache license (see
+`LICENSE.txt`), and it includes data files that may be
+redistributed under a Creative Commons Attribution-ShareAlike 4.0
+license (<https://creativecommons.org/licenses/by-sa/4.0/>).
+
+`wordfreq` contains data extracted from Google Books Ngrams
+(<http://books.google.com/ngrams>) and Google Books Syntactic Ngrams
+(<http://commondatastorage.googleapis.com/books/syntactic-ngrams/index.html>).
+The terms of use of this data are:
+
+    Ngram Viewer graphs and data may be freely used for any purpose, although
+    acknowledgement of Google Books Ngram Viewer as the source, and inclusion
+    of a link to http://books.google.com/ngrams, would be appreciated.
+
+`wordfreq` also contains data derived from the following Creative Commons-licensed
+sources:
+
+- The Leeds Internet Corpus, from the University of Leeds Centre for Translation
+  Studies (<http://corpus.leeds.ac.uk/list.html>)
+
+- Wikipedia, the free encyclopedia (<http://www.wikipedia.org>)
+
+- ParaCrawl, a multilingual Web crawl (<https://paracrawl.eu>)
+
+It contains data from OPUS OpenSubtitles 2018
+(<http://opus.nlpl.eu/OpenSubtitles.php>), whose data originates from the
+OpenSubtitles project (<http://www.opensubtitles.org/>) and may be used with
+attribution to OpenSubtitles.
+
+It contains data from various SUBTLEX word lists: SUBTLEX-US, SUBTLEX-UK,
+SUBTLEX-CH, SUBTLEX-DE, and SUBTLEX-NL, created by Marc Brysbaert et al.
+(see citations below) and available at
+<http://crr.ugent.be/programs-data/subtitle-frequencies>.
+
+I (Robyn Speer) have obtained permission by e-mail from Marc Brysbaert to
+distribute these wordlists in wordfreq, to be used for any purpose, not just
+for academic use, under these conditions:
+
+- Wordfreq and code derived from it must credit the SUBTLEX authors.
+- It must remain clear that SUBTLEX is freely available data.
+
+These terms are similar to the Creative Commons Attribution-ShareAlike license.
+
+Some additional data was collected by a custom application that watched the
+streaming Twitter API, in accordance with Twitter's Developer Agreement &
+Policy. This software gives statistics about words that were commonly used on
+Twitter; it does not display or republish any Twitter content, and does not
+contain any content from after Twitter's sale.

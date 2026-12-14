@@ -466,3 +466,52 @@ h2+.letters{margin:16px 0 26px}
  .gbook h2{break-after:avoid}
  .gbook details[open].ganswer{break-before:page}
 }
+
+/* Vocabulary */
+.vpanel,.vtitle,#vlist,.panel.vforms{max-width:920px;margin-inline:auto}
+main:has(.vpanel) .pagehead{max-width:920px;margin-inline:auto}
+.vbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
+#vstats{flex:1;min-width:min(100%,225px)}
+#vstats progress{display:block;height:9px;margin-top:10px;width:100%}
+#vstats>div{font-size:.96rem;color:#526885}
+#vstats strong{font-size:1.05rem;color:var(--ink)}
+.vfilters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:21px 0}
+.vfilters label{font-weight:650}
+.vfilters select{font-size:1rem}
+.vmode,.vlinks{margin:16px 0 10px}
+.vlinks{font-size:.95rem}
+.vforms{padding-block:15px 0;border-top:1px solid var(--line);margin-top:17px}
+.vforms summary,.vkeys summary{color:#245597;font-weight:650;cursor:pointer}
+.vforms .item{padding:11px 0}
+.vforms .item small{flex:1;color:#4d6380}
+.vtitle{margin-block:28px 15px}
+.vtitle #vsearch{max-width:340px}
+#vlist{scroll-margin-top:97px}
+#vlist>.vbar{padding:19px 0;border-bottom:1px solid var(--line)}
+#vlist .gloss{display:block}
+#vlist .wordrow small{font-size:.84rem}
+.vcontext{padding:14px 16px;border-radius:13px;background:#f0f5fe;margin:13px 0;text-align:left;line-height:1.55}
+.vcontext>div{display:flex;gap:8px;align-items:center;justify-content:space-between;font:500 1.32rem/1.55 Heebo,sans-serif;margin:6px 0}
+.vcontext>div bdi{flex:1;text-align:right}
+.vcontext>small{color:#4b6080;overflow-wrap:anywhere}
+.vcard .bigword{font-size:clamp(1.85rem,5vw,2.9rem);line-height:1.35;overflow-wrap:anywhere;white-space:normal}
+.vcard #vguess{font:1.4rem Heebo,sans-serif;margin:10px auto;text-align:center}
+.vcard .spoken{justify-content:center}
+.vcard .vkeys{margin-top:4px}
+.vcard .gpad{justify-content:center}
+.vcard:has(.vcontext){padding:15px 0 2px}
+.vforms .decks{grid-template-columns:repeat(auto-fit,minmax(min(100%,238px),1fr))}
+@media(max-width:600px){
+ .vfilters{grid-template-columns:1fr;gap:12px}
+ .vbar #vstart,.vbar #vstart button,.vtitle #vsearch{width:100%;max-width:none}
+ .vmode{gap:6px}
+ .vmode .chip{font-size:.89rem;padding:9px 12px}
+ #vlist .entry{gap:6px}
+ #vlist .entry .wordrow{gap:10px}
+ #vlist .wordrow>span:first-child{width:41%}
+ #vlist .wordrow small{font-size:.78rem}
+ .vbar .chips{gap:12px}
+ .vcard .vcontext{padding:10px}
+}
+
+#vjump{width:auto;padding:7px 12px;font-size:.92rem}

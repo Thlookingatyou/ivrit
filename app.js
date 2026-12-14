@@ -20,13 +20,16 @@ const bibleOffset=words.length;
  const bib=i+1, label=i>=biblicalLexicon.length?'NT study form':(ar?'Aramaic':'Biblical Hebrew')+' · H'+bib;
  words.push({he,en,bib,senses:[[label,en]],forms:[]});
 });
+const bibleEnd=words.length;
+Vocab.append();
 words.forEach((w,id)=>{w.id=id; w.keys=[w.he,w.tr,w.alias,...w.en.split(/[,•()]/)].filter(Boolean).map(clean)});
-for(const w of words.slice(bibleOffset))if(w.bib<=biblicalLexicon.length)w.keys.push('h'+w.bib);
+for(const w of words.slice(bibleOffset,bibleEnd))if(w.bib<=biblicalLexicon.length)w.keys.push('h'+w.bib);
 for(const [,,tokens] of readings)for(const [form,,num] of tokens){
  const w=words[bibleOffset+num-1];
  if(!w.keys.includes(clean(form)))w.keys.push(clean(form));
  if(w.he!==form&&!w.forms.includes(form))w.forms.push(form);
 }
+Vocab.prepare();
 const exampleWords=core.filter(w=>w.ex);
 const dateKey=(date=new Date())=>Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000;
 let state=StudyData.guest();
@@ -45,7 +48,7 @@ function streak(){let d=dateKey(),n=0;if(!state.days[d])d--;while(state.days[d--
 const reviewed=()=>state.days[dateKey()]||[];
 const remaining=()=>Math.max(0,state.goal-reviewed().length);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const studyNav=[['home','house','Home'],['alphabet','abc','Alphabet'],['flashcards','cards','Flashcards'],['grammar','book-open','Grammar'],['dictionary','book-a','Dictionary'],['bible','sun','Bible'],['discover','globe','Discover']];
+const studyNav=[['home','house','Home'],['alphabet','abc','Alphabet'],['flashcards','cards','Vocabulary'],['grammar','book-open','Grammar'],['dictionary','book-a','Dictionary'],['bible','sun','Bible'],['discover','globe','Discover']];
 function account(){
  $('#account').innerHTML=Cloud.header()+button('progress',`<svg width="22" height="25" viewBox="0 0 24 26" aria-hidden="true"><path fill="#ff832d" d="M12 1c1 4 7 6 6 12 2-1 2-3 2-4 6 10-1 16-8 16C5 25-1 18 5 9c0 2 1 3 2 3C6 7 12 6 12 1"/><path fill="#ffce55" d="M12 12c0 3-5 4-4 9 1 5 9 4 9-1 0-4-3-4-5-8"/></svg><span>${streak()}<span class="long"> day streak</span></span>`,'streak','Study progress')+button('settings',`<span class="avatar">${esc([...(state.name || 'א')][0].toUpperCase())}</span>${icon('chevron-down',16)}`,'profile','Study settings')
 }
@@ -116,59 +119,55 @@ function showQuiz(){
 
 let filter='all',query='',limit=30,results=[];
 function dictionary(){
- main.innerHTML=desc('Dictionary',words.length.toLocaleString()+' entries across modern and biblical sources. Search Hebrew, English, a beginner transliteration or a Strong’s number.')+
- `<div class="search">${icon('search',24)}<input type="text" aria-label="Search dictionary" placeholder="Try shalom, שלום or hello" value="${esc(query)}" dir="auto" maxlength="100">${button('clear',icon('x'),'icon','Clear search')}${button('keyboard',icon('keyboard',24),'icon','Hebrew keyboard')}</div><div id="keyboard" hidden>${[...'קראטוןםפ',...'שדגכעיחלךף',...'זסבהנמצתץ',' ','⌫'].map(l=>button('key:'+l,l===' '?'Space':l,'secondary')).join('')}</div>
- <div class="toolbar"><div class="chips">${[['all','All words'],['core','Beginner'],['biblical','Bible'],['saved','Saved ('+state.saved.length+')']].map(([key,name])=>button('filter:'+key,name,'chip '+(filter===key?'on':''))).join('')}</div>${filter==='saved'&&state.saved.length?button('start:saved','Practice saved','primary'):''}</div><div id="matches"></div>`;
+ main.innerHTML=desc('Dictionary',words.length.toLocaleString()+' entries across modern and biblical sources. Search Hebrew forms, English, a beginner transliteration or a Strong’s number.')+
+ `<div class="search">${icon('search',24)}<input type="text" aria-label="Search dictionary" placeholder="Try כתבתי, להזמין or coffee" value="${esc(query)}" dir="auto" maxlength="100">${button('clear',icon('x'),'icon','Clear search')}${button('keyboard',icon('keyboard',24),'icon','Hebrew keyboard')}</div><div id="keyboard" hidden>${[...'קראטוןםפ',...'שדגכעיחלךף',...'זסבהנמצתץ',' ','⌫'].map(l=>button('key:'+l,l===' '?'Space':l,'secondary')).join('')}</div>
+ <div class="toolbar"><div class="chips">${[['all','All words'],['study','Course · 5,000'],['modern','General'],['core','Beginner'],['biblical','Bible'],['saved','Saved ('+state.saved.length+')']].map(([key,name])=>button('filter:'+key,name,'chip '+(filter===key?'on':''))).join('')}</div>${filter==='saved'&&state.saved.length?button('start:saved','Practice saved','primary'):''}</div><div id="matches"></div>`;
  $('.search input').oninput=e=>{query=e.target.value;lookup()};lookup()
 }
 const refLink=he=>`<a class="link" target="_blank" rel="noopener noreferrer" href="https://en.wiktionary.org/wiki/${encodeURIComponent(he)}#Hebrew">Wiktionary entry</a>`;
 function lookup(){
  limit=30;let q=clean(query);$('.search [data-action=clear]').hidden=!query;
- const source=filter==='core'?core:filter==='biblical'?words.slice(bibleOffset):filter==='saved'?state.saved.map(id=>words[id]):words;
+ const source=filter==='study'?Vocab.study:filter==='core'?core:filter==='modern'?words.filter(w=>!w.bib):filter==='biblical'?words.slice(bibleOffset,bibleEnd):filter==='saved'?state.saved.map(id=>words[id]):words;
+ Vocab.analyze(q);
  if(!q)results=source;else{
- const ranks=[[],[],[],[],[]];
- for(let w of source){
- const k=w.keys;
- const r=k[0]===q||w.tr&&k[1]===q?0:k.includes(q)?1:k.some(s=>s.startsWith(q))?2:k.some(s=>s.includes(' '+q))?3:k.some(s=>s.includes(q))?4:-1;
- if(r>=0)ranks[r].push(w)
- }results=ranks.flat()}
+  const ranks=Array.from({length:8},()=>[]);
+  for(const w of source){
+   const r=Vocab.rank(w,q);
+   if(r>=0)ranks[r].push(w);
+  }
+  results=ranks.flat();
+ }
  drawWords();
 }
 function drawWords(){
  $('#matches').innerHTML=`<p class="count" role="status">${results.length.toLocaleString()} ${results.length===1?'entry':'entries'}</p>`+(results.length?
- `<section class="panel entries">${results.slice(0,limit).map(w=>`<div class="entry">${button('word:'+w.id,`<span>${h(w.he,'sample')}<span class="tr">${esc(w.tr||w.senses[0][0])}</span></span><span class="gloss">${esc(w.en)}</span>`,'wordrow')}${sound(w.he)}${bookmark(w.id)}</div>`).join('')}</section>${results.length>limit?button('more','Show more','secondary more'):''}`:
+ `<section class="panel entries">${results.slice(0,limit).map(w=>`<div class="entry">${button('word:'+w.id,`<span>${h(w.he,'sample')}<span class="tr">${esc(Vocab.shortLabel(w))}</span></span><span class="gloss">${esc(Vocab.summary(w))}${w.study&&Vocab.term(w)!==plain(w.he)?'<small>Course · '+h(Vocab.term(w))+'</small>':''}</span>`,'wordrow')}${sound(w.he)}${bookmark(w.id)}</div>`).join('')}</section>${results.length>limit?button('more','Show more','secondary more'):''}`:
  `<div class="panel empty">${filter==='saved'&&!state.saved.length?'Use the bookmark on a word to add it to your saved deck.':"No matching entries. Try a shorter word or check the spelling."}<p>${filter!=='all'?button('filter:all','Browse all words','link'):refLink(plain(query))}</p></div>`)
 }
 function detail(w){
- dialog(w.tr?'Beginner word':w.bib?'Bible dictionary':'Wiktionary reference',`<div class="top detail">${h(w.he,'sample')}${sound(w.he)}${bookmark(w.id)}</div>${w.tr?`<p class="tr">${w.tr} · ${decks[w.deck][0]}</p><h2>${w.en}</h2>${w.alias?`<p>Everyday spelling · ${h(w.alias)}</p>`:''}${w.ex?example([w.ex,'',w.translation]):''}`:`${w.forms.length?`<p>Recorded forms · ${w.forms.map(f=>h(f)).join(' · ')}</p>`:''}${w.senses.map(([pos,en])=>`<h3>${esc(pos)}</h3><p>${esc(en)}</p>`).join('')}<small>${w.bib?'Forms shown are from the reading collection. Meanings depend on the passage.':'Different readings can share this spelling. Audio may reflect just one reading.'}</small>`}<p>${w.bib&&w.bib<=biblicalLexicon.length?`<a class="link" href="https://biblehub.com/hebrew/${w.bib}.htm" target="_blank" rel="noopener noreferrer">Strong’s H${w.bib} on Bible Hub</a>`:refLink(w.alias||plain(w.he))}</p>`)
+ dialog(w.tr?'Beginner word':w.bib?'Bible dictionary':w.id>=bibleEnd?'Ivrit expression':'Wiktionary reference',`<div class="top detail">${h(w.he,'sample')}${sound(w.he)}${bookmark(w.id)}</div>${w.tr?`<p class="tr">${w.tr} · ${decks[w.deck][0]}</p><h2>${w.en}</h2>${w.alias?`<p>Everyday spelling · ${h(w.alias)}</p>`:''}${Vocab.detailInfo(w)}`:`${Vocab.detailInfo(w)}${w.forms.length?`<p>Recorded forms · ${w.forms.map(f=>h(f)).join(' · ')}</p>`:''}${w.senses.map(([pos,en])=>`<h3>${esc(pos)}</h3><p>${esc(en)}</p>`).join('')}<small>${w.bib?'Forms shown are from the reading collection. Meanings depend on the passage.':'Different readings can share this spelling. Audio may reflect just one reading.'}</small>`}<p>${w.bib&&w.bib<=biblicalLexicon.length?`<a class="link" href="https://biblehub.com/hebrew/${w.bib}.htm" target="_blank" rel="noopener noreferrer">Strong’s H${w.bib} on Bible Hub</a>`:w.id>=bibleEnd?'':refLink(w.alias||plain(w.he))}</p>`)
 }
 let session=null;
-function flashcards(){
- let n=remaining();
- main.innerHTML=desc('Flashcards','Practice with spaced repetition. Words you miss return sooner.')+`<section class="panel toolbox"><div><h2>${icon('target',25)}Daily practice</h2><p>${reviewed().length} of ${state.goal} words reviewed today</p><progress value="${reviewed().length}" max="${state.goal}"></progress></div>${button('start:daily',icon('play',17)+(n?'Start practice':'Practice more'),'primary play')}</section>
- <h2 class="subhead">Choose a deck</h2><div class="decks">${[['Saved words','bookmark'],...decks].map(([title,ic],i)=>{
+function flashcards(){Vocab.show()}
+function deckGrid(){
+ return `<h2 class="subhead">Choose a deck</h2><div class="decks">${[['Saved words','bookmark'],...decks].map(([title,ic],i)=>{
  const count=i?core.filter(w=>w.deck===i-1).length:state.saved.length;
  return button(count?'start:'+(i?i-1:'saved'):'browse',`<span class="tile t${i%5}">${icon(ic,25)}</span><span><strong>${title}</strong><small>${count?count+' words':'Save words in Dictionary'}</small></span>${icon('chevron-right')}`,'panel lessonrow')
  }).join('')}</div>`
 }
 function start(deck){
- let pool=deck==='saved'?state.saved.map(id=>words[id]):deck==='daily'?[...core,...state.saved.filter(id=>id>=core.length).map(id=>words[id])]:core.filter(w=>w.deck===+deck);
- if(!pool.length){notify('Save a word in the dictionary first.');return}
- if(deck==='daily'){
- const rank=w=>reviewed().includes(w.id)?1e7:state.stats[w.id]?.due??dateKey()+0.5;
- pool.sort((a,b)=>rank(a)-rank(b));pool=pool.slice(0,remaining()||state.goal)
- }else pool=shuffle(pool);
- session={deck,title:deck==='daily'?'Daily practice':deck==='saved'?'Saved words':decks[deck][0],queue:pool,total:pool.length,again:[],show:false};
+ const daily=deck==='daily',course=deck==='course';
+ let pool=course?Vocab.selected():deck==='saved'?state.saved.map(id=>words[id]):daily?[...new Set([...state.saved.map(id=>words[id]),...Vocab.study])]:core.filter(w=>w.deck===+deck);
+ if(!pool.length){notify('Choose another deck or save a word first.');return}
+ if(daily||course)pool=Vocab.order(pool).slice(0,daily?remaining()||state.goal:state.goal);
+ else pool=shuffle(pool);
+ session={deck,mode:Vocab.mode(),guess:'',title:course?'Vocabulary':deck==='daily'?'Daily practice':deck==='saved'?'Saved words':decks[deck][0],queue:pool,total:pool.length,again:[],show:false};
  flash()
 }
 function flash(){
  let s=session,w=s.queue[0],n=s.total-s.queue.length;
  if(!w){dialog('Session complete',`<div class="complete">${icon('circle-check',54)}<h2>${n} ${n===1?'word':'words'} reviewed</h2><p>${s.again.length?`${s.again.length} marked for more practice.`:'You knew every word in this round.'}</p></div><div class="actions">${s.again.length?button('retry','Review missed','secondary'):''}${button('close','Done','primary')}</div>`);return}
- let text=state.vowels?w.he:w.alias||plain(w.he);
- dialog(esc(s.title),`<div class="flashhead"><span>Word ${n+1} of ${s.total}</span>${bookmark(w.id)}</div><progress max="${s.total}" value="${n}"></progress>
- <div class="flashbody"><div class="spoken">${h(text,'bigword')}${sound(w.he)}</div>
- ${s.show?`<div class="tr">${esc(w.tr||w.senses[0][0])}</div><h2>${esc(w.en)}</h2>${w.ex?`<div class="example">${h(w.ex)}<div>${w.translation}</div></div>`:''}`:'<p>What does this mean?</p>'}</div>
- <div class="actions">${s.show?button('rate:again',icon('rotate-ccw')+'Again','secondary')+button('rate:know',icon('check')+'Got it','primary'):button('reveal','Show answer','primary')}</div>`,'study');
+ Vocab.practice();
 }
 function rate(known){
  let s=session,w=s.queue.shift(),day=dateKey(),last=state.stats[w.id];
@@ -176,7 +175,7 @@ function rate(known){
  const span=known?(last?.rated===day?Math.max(1,last.span):Math.min(60,(last?.span||0)*2+1)):0;
  state.stats[w.id]={rated:day,due:day+span,span};
  state.days[day]??=[];if(!reviewed().includes(w.id))state.days[day].push(w.id);
- active();s.show=false;flash()
+ active();s.show=false;s.guess='';flash()
 }
 function progress(){
  dialog('Study progress',`<div class="numbers">${[[streak(),'Day streak'],[Object.keys(state.stats).length,'Words reviewed'],[state.known.length,'Letter forms learned'],[state.completed.length,'Lessons completed']].map(([n,label])=>`<div><strong>${n}</strong>${label}</div>`).join('')}</div><p>Today · ${reviewed().length} of ${state.goal} words</p><progress value="${reviewed().length}" max="${state.goal}"></progress><p>A review, a completed lesson, or letter practice counts toward your streak.</p><small>${Cloud.detail()}</small>`)
@@ -188,6 +187,7 @@ function settings(){
 }
 function credits(){
  dialog('Sources & licenses',`<h3>Dictionary</h3><p>${reference.length.toLocaleString()} reference entries from <a href="https://github.com/Vuizur/Wiktionary-Dictionaries" target="_blank" rel="noopener">Vuizur’s Wiktionary Dictionaries</a>, extracted from English <a href="https://en.wiktionary.org/wiki/Wiktionary:Main_Page">Wiktionary</a> by its contributors via <a href="https://kaikki.org/dictionary/Hebrew/">Kaikki.org</a> and Wiktextract. Filtered and reformatted, with some alternative readings retained. Reference data is available under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Some entries include historical senses.</p>
+ <h3>Vocabulary</h3><p>5,000 selections from Ivrit and Wiktionary. Frequency ordering uses Robyn Speer’s wordfreq. Form analyses adapt UniMorph Hebrew by Omer Goldman and Wiktionary contributors. Hebrew excerpts and additional forms come from the IAHLT Universal Dependencies treebanks of Hebrew Wikipedia and Knesset debates. The vocabulary data adaptation is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="vocabulary-sources.txt" target="_blank" rel="noopener">Credits, source links and license notices</a></p>
  <h3>Beginner materials</h3><p>${core.length} hand-selected practice cards, simplified pronunciation guides, grammar notes and exercises. Further reading from Wikibooks contributors · <a href="https://en.wikibooks.org/wiki/Hebrew/Introduction/Alphabet">The alphabet</a> and <a href="https://en.wikibooks.org/wiki/Hebrew">Israeli Hebrew</a>.</p>
  ${readingCredits}
  <h3>Handwriting</h3><p>Ivrit illustrates one common way to form each letter. Handwriting varies. For more practice, see the <a href="https://www.etz-hayim.com/hebrew/learning_resources/writing_practice_sheet.pdf">Etz Hayim worksheet (PDF)</a>.</p>
@@ -230,6 +230,7 @@ document.addEventListener('click',e=>{
  let b=e.target.closest('[data-action]');if(!b)return;
  let [act,arg,opt]=b.dataset.action.split(':'),id=+arg;
  switch(act){
+ case 'vgo':case 'vpage':case 'vmode':case 'vplay':case 'vtext':case 'vkey':Vocab.handle(act,arg,b);break;
  case 'surprise':discovery.surprise(arg);break;
  case 'verseWord':explainWord(id);break;
  case 'shuffleVerse':changeVerse(true);break;
@@ -249,7 +250,7 @@ document.addEventListener('click',e=>{
  state.saved=saving?[id,...state.saved]:state.saved.filter(i=>i!==id);persist();
  document.querySelectorAll('[data-action="save:'+id+'"]').forEach(el=>el.outerHTML=bookmark(id));
  if(location.hash==='#dictionary')dictionary();
- if(location.hash==='#flashcards')flashcards();
+ if(location.hash==='#flashcards'&&!session)flashcards();
  if(!modal.open)notify(saving?'Saved to flashcards':'Removed from saved words');
  break}
  case 'sound':speak(b.dataset.action.slice(6),b);break;
