@@ -328,3 +328,61 @@ h2+.letters{margin:16px 0 26px}
  footer{gap:10px;justify-content:center;flex-wrap:wrap}footer span{width:100%;text-align:center}
 }
 @media(max-width:400px){nav a{font-size:.665rem}.word-steps small{font-size:.75rem}.word-steps{gap:4px}.bible-mini small{display:block}.story-end{gap:12px}}
+
+/* Discover */
+@media(min-width:1081px){
+ .bar nav{gap:clamp(12px,1.25vw,18px)}
+ .bar nav a{font-size:.92rem;gap:6px}
+ .bar .long{display:none}
+}
+@media(min-width:1081px) and (max-width:1170px){
+ .bar nav a{font-size:.865rem;gap:4px}
+ .bar nav{gap:11px}
+}
+@media(min-width:721px) and (max-width:840px){.bar nav{gap:5px}.bar nav a{font-size:.84rem;gap:4px}}
+@media(max-width:480px){.bar nav a{font-size:clamp(.59rem,2.7vw,.75rem);letter-spacing:-.02em}}
+.discover{--wash:#fff0cd;--edge:#ffd296;--tone:#813e18}
+.shelf-news{--wash:#eaf4ff;--edge:#c1deff;--tone:#194f93}
+.shelf-film{--wash:#fff0ef;--edge:#ffc8bd;--tone:#953d3b}
+.shelf-podcasts{--wash:#eeeaff;--edge:#d3c5ff;--tone:#533da1}
+.discover>.top{gap:14px;margin:6px 0 18px}
+.discover>.top .secondary{padding:10px 15px;font-size:.91rem}
+.shelves,.outgoing,.outgoing a,.pick{display:flex;align-items:center}
+.shelves{gap:9px;margin-bottom:23px}
+.pick{justify-content:space-between;gap:20px;position:relative;isolation:isolate;overflow:hidden;padding:34px 5%;border-radius:24px;background:linear-gradient(115deg,var(--wash) 35%,var(--edge))}
+.pick-info{display:flex;flex-direction:column;height:100%;align-items:flex-start;min-width:0}
+.pick .pick-info{max-width:62%}
+.pick h2,.selection h2{font:700 1.85rem/1.2 DM,Heebo,sans-serif;letter-spacing:-.03em}
+.pick h2{font-size:clamp(2.4rem,4vw,3.55rem)}
+.discover h2 bdi{font-family:Heebo,sans-serif;letter-spacing:-.035em}
+.pick-by{color:var(--tone);margin-top:6px;line-height:1.45;font-size:.97rem}
+.pick .pick-by{font-size:1.11rem}
+.pick p,.selection p{margin:12px 0 19px;color:#43536e}
+.pick p{max-width:46ch;font-size:1.07rem;color:#263c58}
+.outgoing{flex-wrap:wrap;gap:8px 19px;margin-top:auto}
+.outgoing a{gap:5px;min-height:36px}
+.pick .primary{background:#132b54;color:white;padding:11px 20px}
+.pick .primary:hover{background:#214775}
+.pick .link{color:#112e59}
+.sleeve{width:34%;max-width:315px;filter:drop-shadow(0 10px 9px #1b2c521a)}
+.selections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.selection{padding-bottom:17px}
+@media(max-width:720px){
+ .selections{grid-template-columns:1fr;gap:13px;margin-top:14px}
+ .discover>.top .secondary{font-size:.82rem;padding:9px 11px;gap:7px}
+ .shelves{gap:6px;margin-bottom:16px;flex-wrap:wrap}
+ .shelves a{padding:8px 11px;font-size:.84rem}
+ .pick{padding:24px 21px;border-radius:20px}
+ .pick .pick-info{max-width:100%}
+ .pick h2{font-size:clamp(1.85rem,6.7vw,2.3rem);max-width:69%;min-height:70px;align-items:center}
+ .pick .pick-by{font-size:1rem;margin-top:12px}
+ .pick p,.selection p{margin:10px 0 12px;font-size:.97rem}
+ .sleeve{position:absolute;right:3%;top:14px;width:29%;max-height:86px}
+ .selection h2{font-size:1.65rem}
+}
+@media(max-width:380px){
+ .shelves a{font-size:.77rem;padding:8px}
+ .discover h1{font-size:1.7rem}
+ .pick{padding:18px 16px}
+ .outgoing{gap:6px 12px}
+}

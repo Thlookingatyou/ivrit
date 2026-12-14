@@ -45,7 +45,7 @@ function streak(){let d=dateKey(),n=0;if(!state.days[d])d--;while(state.days[d--
 const reviewed=()=>state.days[dateKey()]||[];
 const remaining=()=>Math.max(0,state.goal-reviewed().length);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const studyNav=[['home','house','Home'],['alphabet','abc','Alphabet'],['flashcards','cards','Flashcards'],['grammar','book-open','Grammar'],['dictionary','book-a','Dictionary'],['bible','sun','Bible']];
+const studyNav=[['home','house','Home'],['alphabet','abc','Alphabet'],['flashcards','cards','Flashcards'],['grammar','book-open','Grammar'],['dictionary','book-a','Dictionary'],['bible','sun','Bible'],['discover','globe','Discover']];
 function account(){
  $('#account').innerHTML=Cloud.header()+button('progress',`<svg width="22" height="25" viewBox="0 0 24 26" aria-hidden="true"><path fill="#ff832d" d="M12 1c1 4 7 6 6 12 2-1 2-3 2-4 6 10-1 16-8 16C5 25-1 18 5 9c0 2 1 3 2 3C6 7 12 6 12 1"/><path fill="#ffce55" d="M12 12c0 3-5 4-4 9 1 5 9 4 9-1 0-4-3-4-5-8"/></svg><span>${streak()}<span class="long"> day streak</span></span>`,'streak','Study progress')+button('settings',`<span class="avatar">${esc([...(state.name || 'א')][0].toUpperCase())}</span>${icon('chevron-down',16)}`,'profile','Study settings')
 }
@@ -223,7 +223,7 @@ function render(scroll=true){
  let selected=page==='lesson'?'grammar':page;
  $('nav').innerHTML=studyNav.map(([k,ic,n])=>`<a href="#${k}" ${selected===k?'aria-current="page"':''}>${icon(ic,20)}${n}</a>`).join('');
  document.title=(page==='intro'?'Modern Hebrew':page==='lesson'?lessons[+id][0]:studyNav.find(([k])=>k===page)[2])+' · Ivrit';
- account();({intro:introduction,bible,home,alphabet:alphabetPage,grammar,lesson,dictionary,flashcards})[page](+id);
+ account();({intro:introduction,discover:discovery.show,bible,home,alphabet:alphabetPage,grammar,lesson,dictionary,flashcards})[page](page==='discover'?id:+id);
  if(scroll)window.scrollTo(0,0)
 }
 document.addEventListener('click',e=>{
@@ -233,6 +233,7 @@ document.addEventListener('click',e=>{
  let b=e.target.closest('[data-action]');if(!b)return;
  let [act,arg,opt]=b.dataset.action.split(':'),id=+arg;
  switch(act){
+ case 'surprise':discovery.surprise(arg);break;
  case 'verseWord':explainWord(id);break;
  case 'shuffleVerse':changeVerse(true);break;
  case 'today':changeVerse(false);break;
