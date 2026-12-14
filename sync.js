@@ -195,5 +195,5 @@ const Cloud = (() => {
   modal.addEventListener('close',refresh);
   try{if(localStorage.getItem(remembered))prepare()}catch{}
  }
- return {header,detail,action,boot,save};
+ return {header,detail,action,boot,save,readerKey:()=>active?'account'+epoch:'guest'};
 })();

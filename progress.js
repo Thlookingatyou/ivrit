@@ -12,7 +12,7 @@ const StudyData = (() => {
   if(typeof raw.vowels==='boolean') s.vowels=raw.vowels;
   if(day(raw.start)) s.start=raw.start;
   s.saved=ids(raw.saved,words.length);
-  s.completed=ids(raw.completed,lessons.length);
+  s.completed=ids(raw.completed,lessons.length+book.entries.length);
   const shapes=new Set(alphabet.flatMap(a=>[a[0],a[6]]).filter(Boolean));
   if(Array.isArray(raw.known))s.known=[...new Set(raw.known.filter(a=>shapes.has(a)))];
   for(const [key,v] of Object.entries(raw.stats||{})){

@@ -63,13 +63,12 @@ function row(i){
 }
 function home(){
  let w=exampleWords[Math.abs(dateKey()-state.start)%exampleWords.length],n=remaining();
- const next=lessons.map((_,i)=>i).sort((a,b)=>Number(state.completed.includes(a))-Number(state.completed.includes(b))).slice(0,3);
  main.innerHTML=`<section class="hero">
  <div class="welcome"><h1>Shalom${state.name ? ', ' + esc(state.name) : ''}!</h1>
  <p>${n?`You have <strong>${n} ${n===1?'word':'words'}</strong> to practice today.`:'You’ve reached your daily goal!'}</p>
  ${button('start:daily',icon('play',18)+(n?'Start practice':'Practice more'),'primary play')}</div>
  <div class="art" aria-hidden="true"><div class="paper back"></div><div class="paper front">${h('א')}</div><b>✦</b><b>✦</b><b>✦</b></div></section>
- <div class="homegrid"><section class="panel path"><div class="top"><h2>${icon('book-open',24)} Grammar lessons</h2><a href="#grammar" class="link">View all</a></div>${next.map(row).join('')}</section>
+ <div class="homegrid"><section class="panel path"><div class="top"><h2>${icon('book-open',24)} Grammar</h2><a href="#grammar" class="link">Contents</a></div>${book.homeRows()}</section>
  <section class="panel daily"><div class="top"><h2>${icon('sun',25)}Word of the day</h2>${bookmark(w.id)}</div>
  <div class="featured"><div class="spoken">${button('word:'+w.id,h(w.he),'bigword')}${sound(w.he)}</div><span class="tr">${w.tr}</span><div class="meaning">${w.en}</div></div>
  <div class="example">${h(w.ex)}<div>${w.translation}</div></div></section></div>
@@ -77,15 +76,12 @@ function home(){
  <form class="panel quick" id="quick"><h2>${icon('search',23)}Quick lookup</h2><input aria-label="Look up a word" placeholder="Search in English or Hebrew" maxlength="100" dir="auto" required><button class="secondary">Search</button></form>`;
  $('#quick').onsubmit=e=>{e.preventDefault();query=$('#quick input').value;filter='all';location.hash='dictionary'}
 }
-function grammar(){
- main.innerHTML=desc('Grammar lessons',`${state.completed.length} of ${lessons.length} lessons completed · Modern Hebrew for beginners`)+
- `<div class="units">${['Reading & introductions','Building sentences','Everyday grammar'].map((name,k)=>`<section class="panel path"><h2>${name}</h2>${[0,1,2,3].map(j=>row(k*4+j)).join('')}</section>`).join('')}</div>`
-}
+const grammar=book.contents;
 const example=([he,tr,en])=>`<div class="item"><div>${h(he,'sample')}<div class="tr">${esc(tr)}</div><div>${esc(en)}</div></div>${sound(he)}</div>`;
 const vowelTable=()=>`<div class="vowels">${vowels.map(([v,read,name,tip])=>`<div>${h(v)}<span><strong>${name} · ${read}</strong><small>${tip}</small></span></div>`).join('')}</div>`;
 function lesson(i){
  let [title,idea,body,samples,prompt,options,why]=lessons[i];
- main.innerHTML=`<article class="panel reader"><a class="link" href="#grammar">All grammar lessons</a><p class="meta">LESSON ${i+1} OF ${lessons.length}</p><h1>${title}</h1><h2>${idea}</h2><p>${body}</p>
+ main.innerHTML=`<article class="panel reader"><a class="link" href="#grammar">Grammar contents</a><p class="meta">PRIMER ${i+1} OF ${lessons.length}</p><h1>${title}</h1><h2>${idea}</h2><p>${body}</p>
  ${i===0?'<a class="link" href="#alphabet">Explore all 22 letters</a>':i===1?vowelTable():''}
  <section class="examples">${samples.map(example).join('')}</section>
  <div class="test"><h2>Quick check</h2><p>${prompt}</p><div class="choices">${shuffle(options).map(o=>button('answer:'+options.indexOf(o),/[א-ת]/.test(o)?h(o):o,'secondary')).join('')}</div><p role="status" id="feedback"></p></div>
@@ -94,7 +90,7 @@ function lesson(i){
   const ok=b.dataset.action==='answer:0';b.classList.add(ok?'correct':'mistake');
   $('#feedback').textContent=ok?'Correct! '+why:'Try again. Look at the examples above.';
   if(ok){if(!state.completed.includes(i))state.completed.push(i);active();main.querySelectorAll('.choices button').forEach(el=>el.disabled=true);
-   $('#lessonEnd').innerHTML=`<a class="primary" href="#${i<lessons.length-1?'lesson/'+(i+1):'grammar'}">${i<lessons.length-1?'Next lesson':'Finish course'}</a>`;$('#lessonEnd').scrollIntoView({block:'nearest'})}
+   $('#lessonEnd').innerHTML=`<a class="primary" href="#${i<lessons.length-1?'lesson/'+(i+1):'grammar'}">${i<lessons.length-1?'Next lesson':'Return to course'}</a>`;$('#lessonEnd').scrollIntoView({block:'nearest'})}
  });
 }
 let alphaTab='letters',quiz;
@@ -213,17 +209,18 @@ function speak(text,b){
 }
 function render(scroll=true){
  let [page,id]=location.hash.slice(1).split('/');
- if(page==='lesson'&&!lessons[+id]||!['intro','lesson'].includes(page)&&!studyNav.some(([k])=>k===page))page='home';
+ if(page==='chapter'&&(!/^[1-9]\d*$/.test(id)||!book.entries[+id-1]))page='grammar';
+ if(page==='lesson'&&!lessons[+id]||!['intro','lesson','chapter'].includes(page)&&!studyNav.some(([k])=>k===page))page='home';
  if(page==='home'&&welcomeOpen)page='intro';
  if(page==='alphabet'){
   if(id==='cursive')alphaTab='cursive';
   else if(alphaTab==='cursive')alphaTab='letters';
  }
  if(modal.open)modal.close();
- let selected=page==='lesson'?'grammar':page;
+ let selected=['lesson','chapter'].includes(page)?'grammar':page;
  $('nav').innerHTML=studyNav.map(([k,ic,n])=>`<a href="#${k}" ${selected===k?'aria-current="page"':''}>${icon(ic,20)}${n}</a>`).join('');
- document.title=(page==='intro'?'Modern Hebrew':page==='lesson'?lessons[+id][0]:studyNav.find(([k])=>k===page)[2])+' · Ivrit';
- account();({intro:introduction,discover:discovery.show,bible,home,alphabet:alphabetPage,grammar,lesson,dictionary,flashcards})[page](page==='discover'?id:+id);
+ document.title=(page==='intro'?'Modern Hebrew':page==='lesson'?lessons[+id][0]:page==='chapter'?book.entries[+id-1].title:studyNav.find(([k])=>k===page)[2])+' · Ivrit';
+ account();({intro:introduction,discover:discovery.show,bible,home,alphabet:alphabetPage,grammar,chapter:i=>book.read(i-1),lesson,dictionary,flashcards})[page](page==='discover'?id:+id);
  if(scroll)window.scrollTo(0,0)
 }
 document.addEventListener('click',e=>{
