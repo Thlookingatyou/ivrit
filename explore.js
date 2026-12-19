@@ -16,7 +16,7 @@ function introduction(){
  <div><span class="eyebrow">Welcome to Ivrit</span>
  <h1>Modern Hebrew</h1>
  <div class="modern-name">${h('עִבְרִית מוֹדֶרְנִית')}${sound('עִבְרִית מוֹדֶרְנִית')}</div>
- <a class="primary" href="#home">Start learning</a></div></section>
+ <a class="primary" href="#learn">Start learning</a></div></section>
  <section class="story"><h2>How do you ask for the light?</h2>
  <p>In the first chapter of Genesis, God says “Let there be light.” Today, someone in a dark room in Tel Aviv might ask you to turn on the light. Listen for <em>or</em> in both sentences.</p>
  <div class="compare">
@@ -31,7 +31,7 @@ function introduction(){
  <h2>Who speaks it now?</h2>
  <p>Hebrew is Israel’s official language. Millions of people use it there, including native speakers, immigrants learning it as adults and many Arab citizens who also speak Arabic. Beyond Israel, you’ll hear it among Israeli families abroad and in Jewish communities and classrooms. You can hear the language of a biblical verse in a rock song, or write a grocery list in a script that looks quite different from the print on this page.</p>
  <div class="sources"><a href="https://en.wikipedia.org/wiki/Modern_Hebrew" target="_blank" rel="noopener noreferrer">Modern Hebrew on Wikipedia</a><a href="https://eng.hebrew-academy.org.il/overview-of-hebrew/eliezer-ben-yehuda/" target="_blank" rel="noopener noreferrer">The Academy on Ben-Yehuda</a><a href="https://en.wikipedia.org/wiki/Revival_of_the_Hebrew_language" target="_blank" rel="noopener noreferrer">History of the revival</a></div>
- <div class="story-end"><a class="primary" href="#home">Start learning</a><a class="link" href="#alphabet">Explore the alphabet</a></div>
+ <div class="story-end"><a class="primary" href="#learn">Start learning</a><a class="link" href="#alphabet">Explore the alphabet</a></div>
  </section></article>`;
 }
 

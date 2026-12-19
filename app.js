@@ -48,7 +48,7 @@ function streak(){let d=dateKey(),n=0;if(!state.days[d])d--;while(state.days[d--
 const reviewed=()=>state.days[dateKey()]||[];
 const remaining=()=>Math.max(0,state.goal-reviewed().length);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const studyNav=[['home','house','Home'],['alphabet','abc','Alphabet'],['flashcards','cards','Vocabulary'],['grammar','book-open','Grammar'],['dictionary','book-a','Dictionary'],['bible','sun','Bible'],['discover','globe','Discover']];
+const studyNav=[['home','house','Home'],['learn','graduation-cap','Learn'],['alphabet','abc','Alphabet'],['flashcards','cards','Vocabulary'],['grammar','book-open','Grammar'],['dictionary','book-a','Dictionary'],['bible','sun','Bible'],['discover','globe','Discover']];
 function account(){
  $('#account').innerHTML=Cloud.header()+button('progress',`<svg width="22" height="25" viewBox="0 0 24 26" aria-hidden="true"><path fill="#ff832d" d="M12 1c1 4 7 6 6 12 2-1 2-3 2-4 6 10-1 16-8 16C5 25-1 18 5 9c0 2 1 3 2 3C6 7 12 6 12 1"/><path fill="#ffce55" d="M12 12c0 3-5 4-4 9 1 5 9 4 9-1 0-4-3-4-5-8"/></svg><span>${streak()}<span class="long"> day streak</span></span>`,'streak','Study progress')+button('settings',`<span class="avatar">${esc([...(state.name || 'א')][0].toUpperCase())}</span>${icon('chevron-down',16)}`,'profile','Study settings')
 }
@@ -71,6 +71,7 @@ function home(){
  <p>${n?`You have <strong>${n} ${n===1?'word':'words'}</strong> to practice today.`:'You’ve reached your daily goal!'}</p>
  ${button('start:daily',icon('play',18)+(n?'Start practice':'Practice more'),'primary play')}</div>
  <div class="art" aria-hidden="true"><div class="paper back"></div><div class="paper front">${h('א')}</div><b>✦</b><b>✦</b><b>✦</b></div></section>
+ ${Learn.banner()}
  <div class="homegrid"><section class="panel path"><div class="top"><h2>${icon('book-open',24)} Grammar</h2><a href="#grammar" class="link">Contents</a></div>${book.homeRows()}</section>
  <section class="panel daily"><div class="top"><h2>${icon('sun',25)}Word of the day</h2>${bookmark(w.id)}</div>
  <div class="featured"><div class="spoken">${button('word:'+w.id,h(w.he),'bigword')}${sound(w.he)}</div><span class="tr">${w.tr}</span><div class="meaning">${w.en}</div></div>
@@ -178,7 +179,7 @@ function rate(known){
  active();s.show=false;s.guess='';flash()
 }
 function progress(){
- dialog('Study progress',`<div class="numbers">${[[streak(),'Day streak'],[Object.keys(state.stats).length,'Words reviewed'],[state.known.length,'Letter forms learned'],[state.completed.length,'Lessons completed']].map(([n,label])=>`<div><strong>${n}</strong>${label}</div>`).join('')}</div><p>Today · ${reviewed().length} of ${state.goal} words</p><progress value="${reviewed().length}" max="${state.goal}"></progress><p>A review, a completed lesson, or letter practice counts toward your streak.</p><small>${Cloud.detail()}</small>`)
+ dialog('Study progress',`<div class="numbers">${[[streak(),'Day streak'],[Object.keys(state.stats).length,'Words reviewed'],[state.known.length,'Letter forms learned'],[state.completed.length,'Grammar sections'],[state.units.length+' / '+learnUnits.length,'Learn units']].map(([n,label])=>`<div><strong>${n}</strong>${label}</div>`).join('')}</div><p>Today · ${reviewed().length} of ${state.goal} words</p><progress value="${reviewed().length}" max="${state.goal}"></progress><p>A review, a completed lesson, or letter practice counts toward your streak.</p><small>${Cloud.detail()}</small>`)
 }
 function settings(){
  dialog('Study settings',`<form id="prefs"><label>First name<input name="student" maxlength="24" placeholder="Optional" value="${esc(state.name)}"></label><label>Daily word goal<select name="goal">${[5,10,15,20,30].map(n=>`<option ${state.goal===n?'selected':''}>${n}</option>`).join('')}</select></label>
@@ -195,7 +196,7 @@ function credits(){
 }
 const synth=window.speechSynthesis;
 synth?.getVoices();
-function speak(text,b){
+function speak(text,b,rate=.82){
  const missing=()=>{const parent=b.parentElement;
  const message='No Hebrew audio available. Enable a Hebrew voice in your device’s speech settings.';
  if(!modal.open)return notify(message);
@@ -203,11 +204,12 @@ function speak(text,b){
  if(!synth||!window.SpeechSynthesisUtterance)return missing();
  synth.cancel();const u=new SpeechSynthesisUtterance(text),voices=synth.getVoices(),voice=voices.find(v=>/^(he|iw)(-|_|$)/i.test(v.lang));
  if(voices.length&&!voice)return missing();
- u.lang='he-IL';if(voice)u.voice=voice;u.rate=.82;
+ u.lang='he-IL';if(voice)u.voice=voice;u.rate=rate;
  u.onstart=()=>b.classList.add('playing');u.onend=()=>b.classList.remove('playing');
  u.onerror=e=>{u.onend();if(!['interrupted','canceled'].includes(e.error))missing()};synth.speak(u)
 }
 function render(scroll=true){
+ Learn.leave();
  let [page,id]=location.hash.slice(1).split('/');
  if(page==='chapter'&&(!/^[1-9]\d*$/.test(id)||!book.entries[+id-1]))page='grammar';
  if(page==='lesson'&&!lessons[+id]||!['intro','lesson','chapter'].includes(page)&&!studyNav.some(([k])=>k===page))page='home';
@@ -220,7 +222,7 @@ function render(scroll=true){
  let selected=['lesson','chapter'].includes(page)?'grammar':page;
  $('nav').innerHTML=studyNav.map(([k,ic,n])=>`<a href="#${k}" ${selected===k?'aria-current="page"':''}>${icon(ic,20)}${n}</a>`).join('');
  document.title=(page==='intro'?'Modern Hebrew':page==='lesson'?lessons[+id][0]:page==='chapter'?book.entries[+id-1].title:studyNav.find(([k])=>k===page)[2])+' · Ivrit';
- account();({intro:introduction,discover:discovery.show,bible,home,alphabet:alphabetPage,grammar,chapter:i=>book.read(i-1),lesson,dictionary,flashcards})[page](page==='discover'?id:+id);
+ account();({intro:introduction,learn:Learn.show,discover:discovery.show,bible,home,alphabet:alphabetPage,grammar,chapter:i=>book.read(i-1),lesson,dictionary,flashcards})[page](page==='discover'?id:+id);
  if(scroll)window.scrollTo(0,0)
 }
 document.addEventListener('click',e=>{
@@ -230,6 +232,7 @@ document.addEventListener('click',e=>{
  let b=e.target.closest('[data-action]');if(!b)return;
  let [act,arg,opt]=b.dataset.action.split(':'),id=+arg;
  switch(act){
+ case 'unit':Learn.handle(arg,opt,b);break;
  case 'vgo':case 'vpage':case 'vmode':case 'vplay':case 'vtext':case 'vkey':Vocab.handle(act,arg,b);break;
  case 'surprise':discovery.surprise(arg);break;
  case 'verseWord':explainWord(id);break;
@@ -261,7 +264,7 @@ document.addEventListener('click',e=>{
  case 'learn':{
  let learned=!state.known.includes(arg);
  state.known=learned?[...state.known,arg]:state.known.filter(a=>a!==arg);
- if(learned)active();else persist();alphabetPage();let i=alphabet.findIndex(a=>a[0]===arg||a[6]===arg);letter(i,alphabet[i][6]===arg);break}
+ if(learned)active();else persist();if(location.hash.startsWith('#alphabet'))alphabetPage();let i=alphabet.findIndex(a=>a[0]===arg||a[6]===arg);letter(i,alphabet[i][6]===arg);break}
  case 'quiz':{
  let pool=alphaTab==='vowels'?vowels.map(a=>[a[0],a[1]+' · '+a[2]]):alphaTab==='finals'?finals.map(a=>[a[6],a[1]]):alphabet;
  quiz={rounds:shuffle(pool).slice(0,10),pool,n:0,score:0};showQuiz();break}
