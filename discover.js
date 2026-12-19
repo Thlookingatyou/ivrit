@@ -2,6 +2,7 @@
 
 // Each link goes to the publisher, artist platform, distributor or archive.
 const discovery=(()=>{
+ const video=(id,he,title,by,blurb)=>[he,title,by,blurb,["Watch on YouTube","https://www.youtube.com/watch?v="+id]];
  const shelves={
   music:{name:"Music",items:[
    ["סוף עונת התפוזים","Sof Onat HaTapuzim","Tamuz","A little Beatles, a lot of electric guitar. Best played with the windows down.",["Spotify","https://open.spotify.com/track/5s7ZFf3JUHToJlR3rxzM1Z"],["YouTube","https://www.youtube.com/watch?v=_X_MAbcGMrk"]],
@@ -17,6 +18,21 @@ const discovery=(()=>{
    ["תתארו לכם","Teta’aru Lachem","Shlomo Artzi","An invitation to daydream for a few minutes.",["Spotify","https://open.spotify.com/track/0CgiwDmWBRlmD4wYXBsQ5I"]],
    ["אחי","Achi","Hanan Ben Ari","A song that feels like a conversation between brothers.",["Spotify","https://open.spotify.com/track/1eoLRYCYyjV1hBuJsHtHKu"]],
    ["עטור מצחך","Atur Mitzchech","Arik Einstein & Yoni Rechter","A poem set to music, with a melody that keeps changing shape.",["Spotify","https://open.spotify.com/track/6vlsdAGCsfpF71Vz1rQtbI"]]
+  ]},
+  videos:{name:"Videos",items:[
+   video("xF2tdJ2Ojjo","מה אוהבים בתל אביב?","Why Tel Aviv?","Easy Hebrew · Hebrew & English subtitles","Give a stranger a microphone and ask what they love about their city. What would you say about yours?"),
+   video("pDr1bOPTWDQ","חומוס ביתי","Homemade hummus","Piece of Hebrew · English subtitles","A bowl of hummus from scratch. Bring warm pita and a little patience."),
+   video("WKrQISeFhlU","מה אתם לומדים?","On campus in Tel Aviv","Easy Hebrew · Hebrew & English subtitles","A walk around Tel Aviv University with one question for the students. What are you studying?"),
+   video("aTgoOmOLavM","ערב קומדיה","Comedy night at the office","Frankie Simon · Hebrew & English captions","Imagine doing a comedy set with your coworkers in the front row. Frankie actually did it."),
+   video("0U9AxSfRvrA","קמפינג בצפון","Camping in northern Israel","Piece of Hebrew · English subtitles","Pack a tent and head north for a change of scenery."),
+   video("xsnvGOXtMyQ","מה אתם אוהבים בעצמכם?","Give yourself a compliment","Easy Hebrew · Hebrew & English subtitles","People in Tel Mond get a surprisingly tricky question. What do you like most about yourself?"),
+   video("3GLZ_TbmfAo","מרק לחורף","A pot of winter soup","Piece of Hebrew · English subtitles","A quiet evening in the kitchen. Even if you miss a few words, you can still follow the recipe."),
+   video("mH0pMTuTpQA","אמנות בתל אביב","At the gallery","Easy Hebrew · Hebrew & English subtitles","Asya takes a microphone to an art exhibition in Tel Aviv. Half the fun is hearing what visitors make of it."),
+   video("zgHHph-CrC8","מעגלים","Circles","Jane Bordeaux · Animated music video","A tiny mechanical world turns to the rhythm of an Israeli folk song. Watch the little details in the background."),
+   video("5NChY0YrLXM","קופה ראשית","Checkout","Kan 11 · Supermarket comedy","How friendly should you get with a customer? A supermarket sitcom takes the question seriously for all the wrong reasons."),
+   video("TDJvuFHhv0Y","למה הצימרים כל כך יקרים?","The price of a weekend away","Kan Digital · Money","A cabin costs a fortune for one night. How much of that money does the owner actually keep?"),
+   video("5iW_elGMG_0","תנים בפארק","Jackals in the park","Kan News · Urban wildlife","Some of Tel Aviv’s neighbors have four legs and a howl. Could living near humans be changing them?"),
+   video("rmhAvta4yY4","עצת אחיתופל","The adviser with a bad reputation","Kan Digital · Word stories","A royal adviser from the Book of Samuel has spent centuries getting blamed for bad advice. Was it fair?")
   ]},
   news:{name:"News",items:[
    ["הארץ","Haaretz","Daily newspaper · News, opinion and culture","A good Sunday read any day of the week. Try the culture pages or settle into a long feature.",["Visit site","https://www.haaretz.co.il/"]],
@@ -53,6 +69,15 @@ const discovery=(()=>{
     <path fill="#123771" d="M26 174Q68 144 124 171T222 163V225H26Z"/>
     <path stroke="#ffdd8e" stroke-width="3" fill="none" d="M41 191Q75 169 124 192T208 189"/>
     <path stroke="#17345d" stroke-width="4" fill="none" stroke-linecap="round" d="M67 76q10 -4 17 5q3 -9 15 -11M142 93q7 -4 14 2q1 -6 10 -9"/></g>`,
+  videos:`<g transform="rotate(-6 165 123)">
+    <path d="M115 15l46 44 54-48" fill="none" stroke="#143758" stroke-width="8" stroke-linecap="round"/>
+    <rect x="25" y="54" width="280" height="176" rx="28" fill="#143758"/>
+    <rect x="25" y="46" width="280" height="174" rx="28" fill="#25688c"/>
+    <rect x="39" y="60" width="206" height="146" rx="22" fill="#143758"/>
+    <rect x="47" y="68" width="190" height="130" rx="16" fill="#ffcf79"/>
+    <path fill="#e66c42" d="M121 96v74l60-37Z"/>
+    <circle cx="274" cy="89" r="15" fill="#fff4d3"/><circle cx="274" cy="130" r="15" fill="#fff4d3"/>
+    <path d="M268 94l12-10m-12 40 12 12m-17 31h22m-22 12h22m-22 12h22" stroke="#143758" stroke-width="5" stroke-linecap="round"/></g>`,
   news:`<g transform="rotate(-8 160 120)"><rect x="55" y="34" width="236" height="188" rx="6" fill="#264a86"/>
     <rect x="39" y="20" width="236" height="188" rx="6" fill="#fffefa"/>
     <text x="157" y="71" text-anchor="middle" font-size="48" font-family="Heebo" font-weight="850" fill="#153565">חדשות</text>

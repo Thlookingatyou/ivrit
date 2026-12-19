@@ -342,6 +342,7 @@ h2+.letters{margin:16px 0 26px}
 @media(min-width:721px) and (max-width:840px){.bar nav{gap:5px}.bar nav a{font-size:.84rem;gap:4px}}
 @media(max-width:480px){.bar nav a{font-size:clamp(.59rem,2.7vw,.75rem);letter-spacing:-.02em}}
 .discover{--wash:#fff0cd;--edge:#ffd296;--tone:#813e18}
+.shelf-videos{--wash:#e3f8f6;--edge:#aee7de;--tone:#145b60}
 .shelf-news{--wash:#eaf4ff;--edge:#c1deff;--tone:#194f93}
 .shelf-film{--wash:#fff0ef;--edge:#ffc8bd;--tone:#953d3b}
 .shelf-podcasts{--wash:#eeeaff;--edge:#d3c5ff;--tone:#533da1}
